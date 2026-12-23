@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buka di TenMu</title>
+<meta name="description" content="Buka detail UMKM di aplikasi TenMu. Belum punya aplikasinya? Unduh APK gratis di sini.">
+<meta name="theme-color" content="#07141a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TenMu">
+<meta property="og:title" content="Buka di TenMu">
+<meta property="og:description" content="Buka detail UMKM di aplikasi TenMu. Belum punya aplikasinya? Unduh APK gratis.">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; padding: 24px; background: #07141a; color: #f2f7f5;
+    font-family: Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center; }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column;
+    align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 800; }
+  p { margin: 0; color: #93a7a2; font-size: 14px; line-height: 1.5; }
+  .btn { display: inline-block; width: 100%; padding: 14px 20px;
+    border-radius: 14px; font-weight: 800; font-size: 15px;
+    text-decoration: none; }
+  .btn-primary { background: #1ed760; color: #07141a; }
+  .btn-ghost { border: 1px solid #23383a; color: #f2f7f5; }
+  .or { width: 100%; display: flex; align-items: center; gap: 10px;
+    color: #5f7570; font-size: 12px; margin-top: 10px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px;
+    background: #16282b; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../assets/img/favicon-64.png" alt="TenMu">
+  <h1 id="title">Buka di TenMu</h1>
+  <p id="subtitle">Aplikasi TenMu akan terbuka otomatis kalau sudah terpasang di HP ini.</p>
+
+  <a id="open-app" class="btn btn-primary hidden" href="#">Buka di Aplikasi</a>
+
+  <div class="or">Belum punya aplikasi TenMu?</div>
+  <a class="btn btn-ghost" href="../#unduh">Unduh APK TenMu</a>
+  <p style="font-size:12px">Gratis untuk Android.</p>
+</main>
+<script>
+  // tenmu://place/<id> — id dibaca dari ?id= dan dibersihkan.
+  var params = new URLSearchParams(location.search);
+  var id = (params.get("id") || "").replace(/[^0-9A-Za-z_-]/g, "");
+  if (id) {
+    var deepLink = "tenmu://place/" + id;
+    var btn = document.getElementById("open-app");
+    btn.href = deepLink;
+    btn.classList.remove("hidden");
+    document.getElementById("subtitle").textContent =
+      "Membuka aplikasi TenMu… Kalau tidak terbuka otomatis, tekan tombol di bawah.";
+    // Coba buka aplikasi setelah halaman tampil sebentar.
+    setTimeout(function () { window.location.href = deepLink; }, 500);
+  } else {
+    document.getElementById("subtitle").textContent =
+      "Link tempat tidak lengkap. Minta pengirim membagikan ulang dari aplikasi TenMu.";
+  }
+</script>
+</body>
+</html>

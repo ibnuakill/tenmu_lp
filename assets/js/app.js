@@ -7,15 +7,15 @@ const CFG = {
   anonKey: "sb_publishable_ZREX99FnrmwrdqSn4x7Afw_qFLnjP9F",
   // Dipakai kalau request gagal (offline / rate limit / RLS berubah)
   fallback: {
-    version: "1.2.8",
-    size: 37265646,
-    date: "2026-11-01T13:53:37+00:00",
+    version: "1.3.1",
+    size: 37856839,
+    date: "2026-12-23T16:55:37+00:00",
     changelog:
-      "Pengaturan Akun untuk pemilik UMKM sekarang terpisah dari panel admin: bisa ubah nama dan foto profil, serta tampilan ikut mode terang/gelap.",
+      "Rute alternatif di peta (tap garis fuchsia untuk ganti rute), peta layar penuh + panel navigasi bisa disembunyikan, panah kompas ikut berputar, tombol & link share tempat UMKM yang langsung membuka detail di aplikasi.",
     arm64:
-      "https://axtkquxgojewinwdndtt.supabase.co/storage/v1/object/public/app-releases/tenmu-1.2.8-arm64-v8a.apk",
+      "https://axtkquxgojewinwdndtt.supabase.co/storage/v1/object/public/app-releases/tenmu-1.3.1-arm64-v8a.apk",
     arm32:
-      "https://axtkquxgojewinwdndtt.supabase.co/storage/v1/object/public/app-releases/tenmu-1.2.8-armeabi-v7a.apk",
+      "https://axtkquxgojewinwdndtt.supabase.co/storage/v1/object/public/app-releases/tenmu-1.3.1-armeabi-v7a.apk",
   },
 };
 
